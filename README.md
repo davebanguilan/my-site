@@ -21,4 +21,8 @@ npm run preview  # serve the built site
 - `src/data/stops.ts`: the buttons and notes under the dot board
 - `src/scripts/drawings.ts`: the pictures the dot board draws
 
+## Deploy
+
+Netlify builds the site using `netlify.toml`, which overrides the build settings saved in the Netlify dashboard. The production branch and branch previews are set in the dashboard, under Developer settings.
+
 This repository is public, so don't commit private contact details or resume files.
