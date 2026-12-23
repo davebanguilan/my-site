@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import { elifive, featured, projects } from '../data/projects';
+---
+
+<section id="projects">
+  <h2 class="visually-hidden">Projects</h2>
+
+  <article class="elifive">
+    <div class="wrap">
+      <h3>{elifive.name}</h3>
+      <p><strong>{elifive.status}</strong>{` ${elifive.role}`}</p>
+      <p>{elifive.summary}</p>
+      {elifive.waitlistUrl && <a href={elifive.waitlistUrl}>Join the waitlist</a>}
+    </div>
+  </article>
+
+  <div class="featured">
+    {
+      featured.map((project) => (
+        <a href={project.url} style={`background: ${project.color}`}>
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            widths={[480, 800, 1280]}
+            sizes="(min-width: 680px) 50vw, 100vw"
+          />
+          <h3>{project.name}</h3>
+          <p>{project.summary}</p>
+        </a>
+      ))
+    }
+  </div>
+
+  <ul class="wrap more">
+    {
+      projects.map((project) => (
+        <li>
+          <a href={project.url}>
+            <h3>{project.name}</h3>
+            <span class="what">{project.summary}</span>
+            <span class="tools">{project.tools}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  h3 {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .elifive {
+    padding-block: 64px 48px;
+    background: #ff6a4d;
+  }
+
+  .elifive h3 {
+    font-size: clamp(52px, 15vw, 212px);
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+  }
+
+  .elifive p {
+    max-width: 34em;
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .elifive h3 + p {
+    margin-top: 22px;
+  }
+
+  .elifive a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 22px;
+    border-radius: 24px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+
+  .featured a {
+    padding-bottom: 28px;
+    text-decoration: none;
+  }
+
+  .featured img {
+    width: 100%;
+    height: auto;
+  }
+
+  .featured h3,
+  .featured p {
+    padding-inline: var(--gutter);
+  }
+
+  .featured h3 {
+    margin-top: 24px;
+    font-size: 34px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .featured p {
+    max-width: calc(32em + 2 * var(--gutter));
+    margin: 8px 0 0;
+  }
+
+  .more {
+    margin-block: 0;
+    padding-block: 56px 72px;
+    list-style: none;
+  }
+
+  .more a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 32px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--ink);
+    text-decoration: none;
+  }
+
+  .more h3 {
+    flex: 1 1 240px;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .what {
+    flex: 2 1 320px;
+  }
+
+  .tools {
+    flex: 1 1 200px;
+    color: var(--blue);
+  }
+</style>

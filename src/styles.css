@@ -1,0 +1,66 @@
+:root {
+  --blue: #1a2cf0;
+  --ink: #10154a;
+  --gutter: max(5vw, 18px);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--blue);
+  color: #fff;
+  font: 17px/1.55 'Host Grotesk Variable', 'Helvetica Neue', sans-serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid #ffcf26;
+  outline-offset: 3px;
+}
+
+/* The yellow outline is too faint on the light sections. */
+:is(#work, #projects) :focus-visible {
+  outline-color: var(--ink);
+}
+
+.wrap {
+  width: min(1240px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

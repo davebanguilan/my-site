@@ -1,0 +1,57 @@
+---
+import { site } from '../site';
+---
+
+<section id="contact">
+  <h2 class="visually-hidden">Contact</h2>
+  <div class="wrap">
+    <p>
+      Have a question, or just want to say hi? I’m not looking for a new role right now, but my inbox is
+      always open.
+    </p>
+    <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+  </div>
+  <footer class="wrap">
+    <a href={site.github}>GitHub</a>
+    <a href={site.linkedin}>LinkedIn</a>
+    <span>Dave Banguilan, Philippines</span>
+  </footer>
+</section>
+
+<style>
+  section {
+    padding-block: 80px 28px;
+  }
+
+  p {
+    max-width: 34em;
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .email {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: clamp(27px, 6.6vw, 96px);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.14em;
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    padding-top: 40px;
+    font-size: 15px;
+  }
+
+  footer > * {
+    padding-block: 10px;
+  }
+
+  footer span {
+    margin-left: auto;
+  }
+</style>

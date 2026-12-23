@@ -1,0 +1,118 @@
+---
+import { stops } from '../data/stops';
+
+const [first] = stops;
+---
+
+<section class="hero">
+  <div class="board" data-board>
+    <canvas role="img" aria-label="A board of flipping dots that draws the selected year of Dave’s career"></canvas>
+    <div class="wrap stops">
+      {
+        stops.map((stop, i) => (
+          <button
+            type="button"
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            data-drawing={stop.drawing}
+            data-note={stop.note}
+          >
+            {stop.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <div class="wrap intro">
+    <h1>Dave Banguilan is a software engineer who builds the interface and what runs behind it.</h1>
+    <p aria-live="polite" data-board-note>{first.note}</p>
+  </div>
+</section>
+
+<noscript>
+  <style is:inline>
+    [data-board],
+    [data-board-note] {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<script>
+  import { DotBoard } from '../scripts/dot-board';
+  import type { Drawing } from '../scripts/drawings';
+
+  const root = document.querySelector('[data-board]')!;
+  const note = document.querySelector('[data-board-note]')!;
+  const buttons = [...root.querySelectorAll('button')];
+  const board = new DotBoard(root.querySelector('canvas')!, buttons[0].dataset.drawing as Drawing);
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      note.textContent = button.dataset.note!;
+      board.show(button.dataset.drawing as Drawing);
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    padding-bottom: 64px;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: clamp(260px, 36vw, 500px);
+    touch-action: pan-y;
+  }
+
+  .stops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 24px;
+  }
+
+  button {
+    min-height: 46px;
+    padding: 0 20px;
+    border: 2px solid #fff;
+    border-radius: 23px;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button[aria-pressed='true'] {
+    background: #fff;
+    color: var(--blue);
+  }
+
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 16px 64px;
+    padding-top: 32px;
+  }
+
+  h1 {
+    flex: 3 1 460px;
+    margin: 0;
+    font-size: clamp(36px, 5vw, 70px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .intro p {
+    flex: 2 1 300px;
+    min-height: 90px;
+    margin: 0;
+    font-size: 19px;
+  }
+</style>

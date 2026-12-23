@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title={`Page not found | ${site.name}`} noindex>
+  <section class="wrap">
+    <h1>There’s nothing at this address.</h1>
+    <p><a href="/">Go to the homepage</a></p>
+  </section>
+</Base>
+
+<style>
+  section {
+    padding-block: 12vh 20vh;
+    font-size: 20px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 5vw, 70px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+</style>
