@@ -40,8 +40,8 @@ export const featured: FeaturedProject[] = [
   },
   {
     name: 'E-Commerce',
-    summary: 'A working store with cart and checkout. React, Commerce.js, Stripe.',
-    url: 'https://davebanguilan-ecommerce.netlify.app/',
+    summary: 'An online store with cart and checkout. React, Commerce.js, Stripe.',
+    url: 'https://github.com/davebanguilan/Project_Website_ECommerce',
     image: ecommerce,
     imageAlt: 'Online store with cart and payment screens',
     color: '#ffcf26',
